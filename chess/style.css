@@ -1,0 +1,97 @@
+:root {
+  --bg: #1d2226;
+  --ink: #e8e4da;
+  --light: #e9dfc4;
+  --dark: #6f8f72;
+  --select: #f2c94c;
+  --move: rgba(20, 30, 24, 0.35);
+  --size: min(11vw, 72px);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.game { display: grid; gap: 16px; justify-items: center; padding: 16px; }
+
+.status { margin: 0; font-size: 1.2rem; min-height: 1.5em; }
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, var(--size));
+  grid-template-rows: repeat(8, var(--size));
+  border: 8px solid #2e3a33;
+  border-radius: 4px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  user-select: none;
+  touch-action: none;
+}
+
+.sq {
+  position: relative;
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--size) * 0.78);
+  line-height: 1;
+  cursor: pointer;
+}
+.sq.light { background: var(--light); }
+.sq.dark { background: var(--dark); }
+.sq.selected { background: var(--select); }
+.sq.last::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(242, 201, 76, 0.35);
+}
+
+.sq.hint::before {
+  content: "";
+  position: absolute;
+  width: 28%;
+  height: 28%;
+  border-radius: 50%;
+  background: var(--move);
+}
+.sq.hint.capture::before {
+  width: 88%;
+  height: 88%;
+  background: transparent;
+  border: 5px solid var(--move);
+}
+
+.piece { position: relative; z-index: 1; pointer-events: none; }
+.piece.w { color: #fff; text-shadow: 0 0 2px #000, 0 0 2px #000, 0 0 3px #000; }
+.piece.b { color: #151515; text-shadow: 0 0 1px rgba(255, 255, 255, 0.4); }
+.piece.dragging { opacity: 0.25; }
+
+.ghost {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  font-size: calc(var(--size) * 0.95);
+  line-height: 1;
+  transform: translate(-50%, -50%);
+}
+
+.controls { display: flex; gap: 10px; }
+button {
+  font: inherit;
+  color: var(--ink);
+  background: #2e3a33;
+  border: 1px solid #4a5b50;
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+button:hover { background: #3a4a41; }
+button:focus-visible { outline: 2px solid var(--select); outline-offset: 2px; }
