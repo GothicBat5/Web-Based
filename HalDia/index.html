@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orange-Yellow</title>
+<meta name="description" content="Halcyon Diary: a personal diary program. Write your thoughts and customize it with color and images. Download for Windows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Figtree:wght@500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="./icon.png">
+<style>
+  :root {
+    --bg: #3a2315;
+    --bg-deep: #2b190e;
+    --ink: #f4e4cb;
+    --muted: #c9ab87;
+    --accent: #e8812f;
+    --accent-hover: #f39547;
+    --on-accent: #2b190e;
+    --ring: rgba(232, 129, 47, 0.45);
+  }
+
+  * { box-sizing: border-box; }
+  html { min-height: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+    text-align: center;
+  }
+
+  .cover {
+    width: 100%;
+    height: clamp(180px, 38vh, 420px);
+    background-color: var(--bg-deep);
+    background-image: url("wall.jpg");
+    background-size: cover;
+    background-position: center;
+    border-bottom: 4px solid var(--accent);
+    flex: none;
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 24px 48px;
+  }
+
+  h1 {
+    font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: clamp(3rem, 11vw, 5.5rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    margin: 0 0 14px;
+  }
+
+  p.tagline {
+    margin: 0 auto 52px;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.5;
+    max-width: 28rem;
+  }
+
+  .download-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .download-wrap::before,
+  .download-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    border: 1.5px solid var(--ring);
+    animation: ripple 4.5s ease-out infinite;
+    pointer-events: none;
+  }
+  .download-wrap::after { animation-delay: 2.25s; }
+
+  @keyframes ripple {
+    0%   { transform: scale(1);   opacity: 0.9; }
+    100% { transform: scale(1.7, 2.4); opacity: 0; }
+  }
+
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 34px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font: 600 1.1rem/1 "Figtree", system-ui, sans-serif;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+  }
+  .btn:hover { background: var(--accent-hover); }
+  .btn:active { transform: scale(0.97); }
+  .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+
+  .note {
+    margin: 28px 0 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .contact {
+    margin: 40px 0 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  .contact a {
+    color: var(--accent);
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
+  .contact a:hover { color: var(--accent-hover); }
+  .contact a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .download-wrap::before,
+    .download-wrap::after { animation: none; opacity: 0; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="cover" role="img" aria-label="Halcyon Diary cover photo"></div>
+
+  <main>
+    <h1>Halcyon Diary</h1>
+    <p class="tagline">My diary web program. This is where you write stuff, and customize things using color and images, sounds cool right? lol.</p>
+
+    <div class="download-wrap">
+      <a class="btn" href="./Halcyon-Diary-main.zip" download="Halcyon-Diary.zip">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M3 5.5 10.5 4.5v6.8H3zM11.5 4.35 21 3v8.3h-9.5zM3 12.7h7.5v6.8L3 18.5zM11.5 12.7H21V21l-9.5-1.35z"/>
+        </svg>
+        Download for Windows
+      </a>
+    </div>
+
+    <p class="note">ZIP file Ready.</p>
+
+    <p class="contact">Bug repost, email me at:  <a href="mailto:violetramost@gmail.com">violetramost@gmail.com</a></p>
+  </main>
+</body>
+</html>
